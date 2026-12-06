@@ -15,7 +15,7 @@
 
 ## Quick Links
 
-[What's this for?](#whats-this-for) | [How to Use?](#how-to-use-persona-triggers) | [Problem We Solve](#the-problem-we-solve) | [Memory Layers](#memory-layers) | [Folder Structure](#folder-structure-on-opencode-template) | [Installation](#installation-guide) | [FAQ](#faq) | [Usages](#own-usages) | [Template Compression](#template-compression-v50-baseline)
+[What's this for?](#whats-this-for) | [How to Use?](#how-to-use-persona-triggers) | [Problem We Solve](#the-problem-we-solve) | [Memory Layers](#memory-layers) | [Folder Structure](#folder-structure-on-opencode-template) | [Obsidian Layout](#obsidian-layout-preview) | [Installation](#installation-guide) | [FAQ](#faq) | [Usages](#own-usages) | [Template Compression](#template-compression-v50-baseline)
 
 ---
 
@@ -240,7 +240,7 @@ Use these triggers depending on the situations:
 | `-codebase`    | Memory          | Updates `codebase_map.md` with file descriptions.                                                                 | Before deployment.                                                                                                                       |
 | `-init`        | Utility         | Initializes `workspace.json`.                                                                                     | First-time setup.                                                                                                                        |
 | `-archive`     | Utility         | Appends the oldest entries to `archives/*.md` once a section passes 10.                                            | When memory files get too large.                                                                                                         |
-| `-obsidian`    | Utility         | Incremental vault backup. Asks for your vault path once, stores it in `project_memory.md`, then copies only changed files.           | Sync workflow logs to Obsidian.                                                                                                          |
+| `-obsidian`    | Utility         | Incremental vault backup. Asks for your vault path once, stores it in `project_memory.md`, then copies only changed files.           | Sync logs to Obsidian. Check preview [here](#obsidian-layout-preview)                                                                                                          |
 | `-update`      | Utility         | Diffs upstream against your template: adds, overwrites, and removes rules and skills. Memory files are header-checked, migrated, and backed up before any change. | Keep your workflow templates current without losing logs.                                                                               |
 
 ### Why Manual Triggers Instead of Auto-Updates?
@@ -254,7 +254,7 @@ The AI cannot update memory files on its own. You must type the flags manually.
 
 ---
 
-## Orchestrator Workflow (-o)
+## Orchestrator Flow (-o)
 
 | Step | Stage        | What Happens                                            |
 | :--: | :----------- | :------------------------------------------------------ |
@@ -271,6 +271,30 @@ The AI cannot update memory files on its own. You must type the flags manually.
 |  11  | **ASK**      | "Fix findings? New task? Questions?"                    |
 
 Loops back if tests fail or security issues are found. The AI never moves to the next step without your **approval**.
+
+---
+
+## Obsidian Layout Preview
+
+What `-obsidian` creates inside your vault.
+
+<table>
+<tr>
+<td valign="top" width="50%">
+<pre>your-backup-path/
+└── sample/
+    ├── archives/
+    ├── backups/
+    ├── memory/
+    ├── rules/
+    ├── skills/
+    └── sample.md</pre>
+</td>
+<td valign="top" width="50%">
+<img src="assets/obsidian-graph.png" width="400" alt="Obsidian graph view of the sample project">
+</td>
+</tr>
+</table>
 
 ---
 
