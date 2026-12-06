@@ -1,9 +1,10 @@
 # Ultimate Vibe Experience (UVE Coding Strat)
 
 <p align="center">
-  <img src="https://badgen.net/badge/Template%20Version/V8.0/blue" height="30" alt="Template V8.0"/>
+  <img src="https://badgen.net/badge/Template%20Version/V9.0/blue" height="30" alt="Template V9.0"/>
   <img src="https://badgen.net/badge/AI%20Personas/8/red" height="30" alt="AI Personas 8"/>
   <img src="https://badgen.net/badge/Memory%20Layers/7/purple" height="30" alt ="Memory Layers 7"/>
+  <img src="https://badgen.net/badge/License/MIT/green" height="30" alt="License MIT"/>
 </p>
 
 <p align="center">
@@ -23,23 +24,27 @@
 <details>
 <summary>Show Updates</summary>
 
-1. **Antigravity CLI template (8.0):** Added a native `.agents/` template so the workflow runs on `agy`. Same 8 personas, same flags, same memory system — nothing dropped.
+1. **One-command installer + MIT license (9.0):** Added `install.sh` and `install.cmd` so you no longer copy folders by hand. Clone, run the installer, pick a template, paste your project path — it copies the folder, moves the root files, and adds them to your `.gitignore`, creating one if missing. It stops instead of overwriting an existing install, and runs on Linux, macOS, and Windows. The repo is now MIT-licensed: free to use, modify, and share.
 
 ---
 
-2. **v7.0 — one rules file, smarter backups:** `.clinerules` and `system_instructions.md` merged into a single `instructions.md` per template. Same rules, one place, no contradictions. `-obsidian` now asks for your vault paths once, stores them in `project_memory.md`, copies only changed files, and writes a graph hub note named after your project. Tone matching added.
+2. **Antigravity CLI template (8.0):** Added a native `.agents/` template so the workflow runs on `agy`. Same 8 personas, same flags, same memory system — nothing dropped.
 
 ---
 
-3. **Claude Code template (6.0):** Added a native `.claude/` template so the workflow runs on Claude Code too. Same 8 personas, same flags, same memory system — nothing dropped.
+3. **v7.0 — one rules file, smarter backups:** `.clinerules` and `system_instructions.md` merged into a single `instructions.md` per template. Same rules, one place, no contradictions. `-obsidian` now asks for your vault paths once, stores them in `project_memory.md`, copies only changed files, and writes a graph hub note named after your project. Tone matching added.
 
 ---
 
-4. **Obsidian sync:** `-obsidian` turns your project logs into a graph-ready backup. The first run asks for two paths — your vault root and your backup root — and saves both in `project_memory.md`, editable by hand any time. Every run after that compares each file and copies only what changed, reports what it skipped, and asks before deleting anything. A hub note named after your project links every backup, so the project sits at the center of the graph.
+4. **Claude Code template (6.0):** Added a native `.claude/` template so the workflow runs on Claude Code too. Same 8 personas, same flags, same memory system — nothing dropped.
 
 ---
 
-5. **Updating from an older version:** `-update` now diffs the upstream template against yours instead of using a fixed file list. Rules and skills are added, overwritten, or removed to match upstream — including old files like `system_instructions.md` and `.clinerules`. Anything inside your template that upstream doesn't ship is listed and you decide keep or delete, every run. Memory files are never overwritten blindly: only the headers are compared, matching sections keep your logs, and anything unmatched is written to `backups/<version>/` before the new structure lands.
+5. **Obsidian sync:** `-obsidian` turns your project logs into a graph-ready backup. The first run asks for two paths — your vault root and your backup root — and saves both in `project_memory.md`, editable by hand any time. Every run after that compares each file and copies only what changed, reports what it skipped, and asks before deleting anything. A hub note named after your project links every backup, so the project sits at the center of the graph.
+
+---
+
+6. **Updating from an older version:** `-update` now diffs the upstream template against yours instead of using a fixed file list. Rules and skills are added, overwritten, or removed to match upstream — including old files like `system_instructions.md` and `.clinerules`. Anything inside your template that upstream doesn't ship is listed and you decide keep or delete, every run. Memory files are never overwritten blindly: only the headers are compared, matching sections keep your logs, and anything unmatched is written to `backups/<version>/` before the new structure lands.
 
 ```
 -update
@@ -271,13 +276,31 @@ Loops back if tests fail or security issues are found. The AI never moves to the
 
 ## Installation Guide
 
-### Step 1: Download
+### Automatic Install
+
+Clone then run the installer based on your os.
 
 ```bash
-git clone https://github.com/worriee/uveworkflow.git
+git clone https://github.com/worriee/uveworkflow.git uveworkflow && cd uveworkflow
 ```
 
-### Step 2: Pick Your Folder
+```bash
+bash install.sh        # Linux, macOS, Git Bash
+install.cmd            # Windows CMD, PowerShell
+```
+It asks which template, asks for your project path, copies the folder, moves that template's root files, and adds their names to `.gitignore`, creating it if missing. Templates are fetched fresh from GitHub, so the install always uses the latest version.
+
+If the template folder or a root file is already there, it stops without writing anything. For an existing install, use `-update` inside the agent instead.
+
+### Manual Install
+
+#### Step 1: Download
+
+```bash
+git clone https://github.com/worriee/uveworkflow.git uveworkflow && cd uveworkflow && pwd
+```
+
+#### Step 2: Pick One (inside uveworkflow/)
 
 | AI Tool             | Folder        |
 | :------------------ | :------------ |
@@ -289,9 +312,9 @@ git clone https://github.com/worriee/uveworkflow.git
 | Claude Code         | `.claude`     |
 | Antigravity CLI     | `.agents`     |
 
-_\*this will work in any platforms if you can make the agent read these folders_
+_\*this will actually work in any platforms if you can make the agent read these folders_
 
-### Step 3: Paste Into Your Project
+#### Step 3: Paste Into Your Project
 
 Copy the folder into your project root (same level as `src/` or `app/`).
 
@@ -302,7 +325,7 @@ your-project/
 ├── .opencode/    <-- paste here
 ```
 
-### Step 4: Move Root Files
+#### Step 4: Move Root Files
 
 | Tool       | Files to Move                   |
 | :--------- | :------------------------------ |
@@ -323,12 +346,12 @@ your-project/
 
 These files must be in your project root, not inside the template folder.
 
-### Step 5: Start
+#### Step 5: Start
 
 Type `-setup` in your AI Agent. It will read the template and learn your project.
 
 > incase `-setup` won't work prompt this instead:\
-> @AGENTS.md read your rules and follow it. -setup
+> @AGENTS.md follow your rules. -setup
 
 ---
 
@@ -398,8 +421,12 @@ Type `-setup` in your AI Agent. It will read the template and learn your project
     <p><img src="assets/usage1.png" width="200"/></p>
     <p><img src="assets/usage2.png" width="200"/></p>
     <p><img src="assets/usage3.png" width="200"/></p>
-    <p><img src="assets/usage4.png" width="200"/></p>
-    <p><img src="assets/usage5.png" width="200"/></p>
 </p>
 
 </details>
+
+---
+
+## License
+
+MIT — free to use, modify, and share. See [LICENSE](LICENSE).
