@@ -88,24 +88,24 @@ if [ -n "$roots" ]; then
   done
 fi
 
-if [ -n "$roots" ]; then
-  if [ -s "$dest/.gitignore" ]; then
-    header=0
-  else
-    printf '# UVE workflow\n' > "$dest/.gitignore"
-    header=1
-  fi
-  for f in $roots; do
-    if ! grep -qxF "$f" "$dest/.gitignore"; then
-      if [ "$header" -eq 0 ]; then
-        printf '\n# UVE workflow\n' >> "$dest/.gitignore"
-        header=1
-      fi
-      printf '%s\n' "$f" >> "$dest/.gitignore"
-      say "  .gitignore += $f"
-    fi
-  done
+ignore_list="$TPL/"
+if [ -n "$roots" ]; then ignore_list="$ignore_list $roots"; fi
+if [ -s "$dest/.gitignore" ]; then
+  header=0
+else
+  printf '# UVE workflow\n' > "$dest/.gitignore"
+  header=1
 fi
+for f in $ignore_list; do
+  if ! grep -qxF "$f" "$dest/.gitignore"; then
+    if [ "$header" -eq 0 ]; then
+      printf '\n# UVE workflow\n' >> "$dest/.gitignore"
+      header=1
+    fi
+    printf '%s\n' "$f" >> "$dest/.gitignore"
+    say "  .gitignore += $f"
+  fi
+done
 
 say ""
 say "Done. $LABEL installed."
