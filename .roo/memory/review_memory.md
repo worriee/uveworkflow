@@ -2,7 +2,7 @@
 
 ## 0. Last Checkpoint
 
-- **Last Sync**: [Month Day, Year, HH:MM AM/PM PST]
+- **Last Sync**: [Time]
 
 ## 1. Active Findings
 
@@ -11,29 +11,29 @@
 - **File/Path**: `path/to/file.ext:line`
 - **Severity**: CRITICAL | HIGH | MEDIUM | LOW
 - **Category**: Security | Performance | Maintainability | Correctness | Testability
-- **Finding**: _Issue explanation_
-- **Recommendation**: _Remediation steps_
+- **Finding**:
+- **Recommendation**:
 - **Status**: OPEN | IN_PROGRESS | RESOLVED
-- **Reviewed**: [Month Day, Year, HH:MM AM/PM PST]
+- **Reviewed**: [Time]
 
 ---
 
 ## 2. Resolved Findings
 
-> On fix → migrate Section 1 to Section 2 SAME using `### [RESOLVED] Desc (REVIEW-XXX)`. Headers immutable. LIFO prepend only.
+> On fix->Section 2 SAME via ### [RESOLVED] Desc (REVIEW-XXX);headers immutable;LIFO prepend.
 
 ### [RESOLVED] Short Description (REVIEW-XXX)
 
-- **Issue**: _What was found_
-- **Resolution**: _How addressed_
-- **Prevention**: _Guideline to avoid recurrence_
+- **Issue**:
+- **Resolution**:
+- **Prevention**:
 
 ---
 
 ## 3. Review Metrics
 
 - **Total**: 0 | **Critical**: 0 | **High**: 0 | **Medium**: 0 | **Low**: 0
-- **Last Review**: `Not yet performed`
+- **Last Review**: `Never`
 
 ---
 

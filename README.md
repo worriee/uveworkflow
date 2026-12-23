@@ -1,9 +1,9 @@
 # Ultimate Vibe Experience (UVE Coding Strat)
 
 <p align="center">
-  <img src="https://badgen.net/badge/Template%20Version/V9.0/blue" height="30" alt="Template V9.0"/>
+  <img src="https://badgen.net/badge/Template%20Version/V10.0/blue" height="30" alt="Template V10.0"/>
   <img src="https://badgen.net/badge/AI%20Personas/8/red" height="30" alt="AI Personas 8"/>
-  <img src="https://badgen.net/badge/Memory%20Layers/7/purple" height="30" alt ="Memory Layers 7"/>
+  <img src="https://badgen.net/badge/Memory%20Layers/8/purple" height="30" alt="Memory Layers 8"/>
   <img src="https://badgen.net/badge/License/MIT/green" height="30" alt="License MIT"/>
 </p>
 
@@ -24,33 +24,15 @@
 <details>
 <summary>Show Updates</summary>
 
-1. **One-command installer + MIT license (9.0):** Added `install.sh` and `install.cmd` so you no longer copy folders by hand. Clone, run the installer, pick a template, paste your project path — it copies the folder, moves the root files, and adds them to your `.gitignore`, creating one if missing. It stops instead of overwriting an existing install, and runs on Linux, macOS, and Windows. The repo is now MIT-licensed: free to use, modify, and share.
+1. **Step checkpoints + learned behavior (10.0):** Every visible reply now ends with `step: N` and every 2nd step runs a lightweight checkpoint. Checkpoints refresh `project_memory.md` §§1–5 and `behavior.md`; blocked writes in Plan mode surface as `(pending)`, and behavior writes as `(learned)`. New `behavior.md` stores learned user preferences, patterns, slang, and wording with confidence scores. `-setup` is now cleanly limited to `-init` → `-context` → `-codebase`. Old tone-mirroring and context-loss re-read rules were removed, and `project_memory.md` sections are renumbered 0–5 with obsolete sections dropped.
 
 ---
 
-2. **Antigravity CLI template (8.0):** Added a native `.agents/` template so the workflow runs on `agy`. Same 8 personas, same flags, same memory system — nothing dropped.
+2. **One-command installer + MIT license (9.0):** Added `install.sh` and `install.cmd` so you no longer copy folders by hand. Clone, run the installer, pick a template, paste your project path — it copies the folder, moves the root files, and adds them to your `.gitignore`, creating one if missing. It stops instead of overwriting an existing install, and runs on Linux, macOS, and Windows. The repo is now MIT-licensed: free to use, modify, and share.
 
 ---
 
-3. **v7.0 — one rules file, smarter backups:** `.clinerules` and `system_instructions.md` merged into a single `instructions.md` per template. Same rules, one place, no contradictions. `-obsidian` now asks for your vault paths once, stores them in `project_memory.md`, copies only changed files, and writes a graph hub note named after your project. Tone matching added.
-
----
-
-4. **Claude Code template (6.0):** Added a native `.claude/` template so the workflow runs on Claude Code too. Same 8 personas, same flags, same memory system — nothing dropped.
-
----
-
-5. **Obsidian sync:** `-obsidian` turns your project logs into a graph-ready backup. The first run asks for two paths — your vault root and your backup root — and saves both in `project_memory.md`, editable by hand any time. Every run after that compares each file and copies only what changed, reports what it skipped, and asks before deleting anything. A hub note named after your project links every backup, so the project sits at the center of the graph.
-
----
-
-6. **Updating from an older version:** `-update` now diffs the upstream template against yours instead of using a fixed file list. Rules and skills are added, overwritten, or removed to match upstream — including old files like `system_instructions.md` and `.clinerules`. Anything inside your template that upstream doesn't ship is listed and you decide keep or delete, every run. Memory files are never overwritten blindly: only the headers are compared, matching sections keep your logs, and anything unmatched is written to `backups/<version>/` before the new structure lands.
-
-```
--update
-```
-
-Still on 4.0 or below with no `-update` section? Copy the `-update` row from the [how to use](#how-to-use-persona-triggers) table, paste it to your agent, then include `-update` in your prompt. Once only.
+3. **Antigravity CLI template (8.0):** Added a native `.agents/` template so the workflow runs on `agy`. Same 8 personas, same flags, same memory system — nothing dropped.
 
 </details>
 
@@ -82,14 +64,13 @@ _File names below are the ones measured at v5.0. `.clinerules` and `system_instr
 
 | File                       | Before     | After      | Saved   |
 | -------------------------- | ---------- | ---------- | ------- |
-| `codebase_map.md`          | 8.9KB      | 5.2KB      | 42%     |
+| `codebase.md`              | 8.9KB      | 5.2KB      | 42%     |
 | `project_memory.md`        | 3.8KB      | 1.5KB      | 61%     |
 | `test_memory.md`           | 2.8KB      | 1.2KB      | 57%     |
 | `security_memory.md`       | 2.2KB      | 1.1KB      | 50%     |
 | `review_memory.md`         | 2.1KB      | 1.0KB      | 52%     |
 | `error_memory.md`          | 1.9KB      | 0.9KB      | 53%     |
-| `implementation_memory.md` | 1.4KB      | 0.7KB      | 50%     |
-| 5 archive files            | 1.0KB      | 0.5KB      | 50%     |
+| 4 archive files            | 1.0KB      | 0.5KB      | 50%     |
 | **Subtotal**               | **24.2KB** | **11.3KB** | **53%** |
 
 ### Total Impact (per template)
@@ -153,12 +134,12 @@ This template adds a **memory layer** to your project. It gives the AI strict ru
 
 Your project stores memory in simple markdown files. The AI reads them when needed.
 
-| File                       | Purpose                               |
-| :------------------------- | :------------------------------------ |
-| `project_memory.md`        | Task tracker (permanent)              |
-| `error_memory.md`          | Bug traces and fix history            |
-| `codebase_map.md`          | File index and tech stack (permanent) |
-| `implementation_memory.md` | Architecture and feature flows        |
+| File                       | Purpose                                                          |
+| :------------------------- | :--------------------------------------------------------------- |
+| `project_memory.md`        | Task tracker (permanent)                                         |
+| `behavior.md`              | Learned preferences, patterns, slang, wording + confidence       |
+| `error_memory.md`          | Bug traces and fix history                                       |
+| `codebase.md`              | Directory tree and file descriptions (permanent)                 |
 | `security_memory.md`       | Vulnerability tracking                |
 | `review_memory.md`         | Code review findings                  |
 | `test_memory.md`           | Test strategies and coverage          |
@@ -177,17 +158,16 @@ Your-Project-Root/
 └── .opencode/                          Root configuration directory for OpenCode.
     ├── rules/                          Core behavioral rules and task tracking.
     │   ├── instructions.md             All rules: boundaries, flags, personas, gates, skills.
-    │   └── project_memory.md           Task tracker: objective, recent git changes, completed/blocked/next move.
+    │   ├── project_memory.md           Task tracker: objective, important details, completed, next move, relevant files.
+    │   └── behavior.md                 Learned user preferences, patterns, slang, wording + confidence.
     ├── memory/                         Specialized memory logs separated by concern.
     │   ├── error_memory.md             LIFO-sorted tracking for active and resolved bugs.
-    │   ├── codebase_map.md             File directory index, tech stack, and logic paths.
-    │   ├── implementation_memory.md    Architectural design maps and feature flows.
+    │   ├── codebase.md             Directory tree and file descriptions.
     │   ├── security_memory.md          Vulnerability tracking and threat modeling.
     │   ├── review_memory.md            Code review findings and severity classifications.
     │   └── test_memory.md              Test strategies, coverage analysis, and case docs.
     ├── archives/                       Pre-created archive files for overflow entries.
     │   ├── error_archive.md            Receives archived entries from error_memory.md
-    │   ├── implementation_archive.md   Receives archived entries from implementation_memory.md
     │   ├── security_archive.md         Receives archived entries from security_memory.md
     │   ├── review_archive.md           Receives archived entries from review_memory.md
     │   └── test_archive.md             Receives archived entries from test_memory.md
@@ -225,7 +205,7 @@ Use these triggers depending on the situations:
 
 | Command / Flag | Type            | What it does                                                                                                      | Use Case                                                                                                                                 |
 | :------------- | :-------------- | :---------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------- |
-| `-setup`       | Utility         | Updates all memory files at once.                                                                                 | First prompt or new chat session.                                                                                                        |
+| `-setup`       | Utility         | Clean setup: `-init` → `-context` → `-codebase`.                                                                  | First prompt or new chat session.                                                                                                        |
 | `-o`           | Persona/Utility | Orchestrator - manages complex tasks.                                                                             | Multi-step plans or implementations. Use when you prompt big tasks. Click [here](#orchestrator-workflow--o) to see orchestrator workflow |
 | `-p`           | Persona         | Planner - creates roadmaps, waits for approval.                                                                   | `-p describe your plan`                                                                                                                  |
 | `-c`           | Persona         | Coder - writes production code.                                                                                   | After agreeing on a plan.                                                                                                                |
@@ -234,23 +214,47 @@ Use these triggers depending on the situations:
 | `-s`           | Persona/Memory  | Security - threat modeling, safety rating (0-10).                                                                 | Check for data leaks or credential risks.                                                                                                |
 | `-r`           | Persona/Memory  | Reviewer - code quality reviews (CRITICAL/HIGH/MEDIUM/LOW).                                                       | After code changes to check quality.                                                                                                     |
 | `-t`           | Persona/Memory  | Tester - test strategies and coverage analysis.                                                                   | Before feature completion.                                                                                                               |
-| `-clean`       | Utility         | Removes junk files and debug traces.                                                                              | Do clean up after debugging or testing.                                                                                                  |
-| `-context`     | Memory          | Scans git (status/diff/unpushed) → fills Section 1. Updates `project_memory.md`.                                  | When project context changes.                                                                                                            |
+| `-clean`       | Utility         | Full scan; removes junk, debug traces, dead/unused code, unreferenced duplicates.                                 | Do clean up after debugging or testing.                                                                                                  |
+| `-context`     | Memory          | Refreshes `project_memory.md` §§1–5 and `behavior.md` from current context. Updates `Last Checkpoint` timestamp.  | When project context changes.                                                                                                            |
 | `-error`       | Memory          | Updates `error_memory.md` with bugs and fixes.                                                                    | Every debugging session.                                                                                                                 |
-| `-codebase`    | Memory          | Updates `codebase_map.md` with file descriptions.                                                                 | Before deployment.                                                                                                                       |
+| `-codebase`    | Memory          | Updates `codebase.md` with directory tree and file descriptions.                                                  | Before deployment.                                                                                                                       |
 | `-init`        | Utility         | Initializes `workspace.json`.                                                                                     | First-time setup.                                                                                                                        |
 | `-archive`     | Utility         | Appends the oldest entries to `archives/*.md` once a section passes 10.                                            | When memory files get too large.                                                                                                         |
 | `-obsidian`    | Utility         | Incremental vault backup. Asks for your vault path once, stores it in `project_memory.md`, then copies only changed files.           | Sync logs to Obsidian. Check preview [here](#obsidian-layout-preview)                                                                                                          |
-| `-update`      | Utility         | Diffs upstream against your template: adds, overwrites, and removes rules and skills. Memory files are header-checked, migrated, and backed up before any change. | Keep your workflow templates current without losing logs.                                                                               |
+| `-update`      | Utility         | Diffs upstream against your template: adds, overwrites, and removes rules and skills. Memory files are header-checked, migrated, and backed up before any change; local `behavior.md` is preserved. | Keep your workflow templates current without losing logs.                                                                               |
 
 ### Why Manual Triggers Instead of Auto-Updates?
 
-The AI cannot update memory files on its own. You must type the flags manually.
+Manual flags handle deep syncs. The only automatic update is a lightweight 2-step checkpoint that refreshes `project_memory.md` §§1–5 and `behavior.md`; all other logs (`error_memory.md`, `codebase.md`, reviews, security, tests) stay flag-only.
 
-- **Saves tokens and money.** Auto-updates read your entire repo on every message.
+- **Saves tokens and money.** Full repo scans happen only when you trigger them; checkpoints read only two small files.
 - **You control personas.** You decide when the AI switches roles.
-- **Prevents hallucination.** The AI won't rewrite memory mid-task and get confused.
+- **Prevents hallucination.** Logs are not rewritten mid-task; checkpoints only update changed facts.
 - **Easy session recovery.** Type `-setup` in a new chat to restore context.
+
+---
+
+## Step Counter & Learned Behavior (10.0)
+
+Every visible assistant reply ends with `step: N` on its own last line. The counter starts at 1 each session and increments once per visible reply; tool-call intermediates and subagents do not count.
+
+Every 2nd step (2, 4, 6…) runs a checkpoint before replying:
+
+- Read `project_memory.md` §§1–5 and `behavior.md`.
+- Update `project_memory.md` sections only where facts changed. `Last Checkpoint` (§0) is not touched at checkpoints.
+- Every 2-step pass always writes/updates `behavior.md`: check existing bullets first; same idea updates that bullet in place, otherwise add a new bullet.
+
+If the harness blocks writes at a checkpoint (Plan mode), the tag gets `(pending)` on the next reply and the refresh runs on the first writable reply. When `behavior.md` was actually written or updated (new bullet or confidence change), append `(learned)`. Combined: `step: N (pending, learned)`.
+
+### Learned behavior
+
+`behavior.md` sits beside `project_memory.md`. It is read at session start and every 2-step pass, and its learned preferences, patterns, slang, and wording are applied in replies. Bullets are LIFO:
+
+```markdown
+- <observed behavior/pattern/slang/wording>. Confidence: N%
+```
+
+Confidence starts at 50% for a new bullet, 80–90% for an explicit user statement, +10 per repeated evidence (cap 100), −20 on contradiction (floor 0). Bullets are never auto-deleted and never contain secrets. Updates happen only at 2-step passes and manual `-context`.
 
 ---
 
@@ -385,22 +389,22 @@ Type `-setup` in your AI Agent. It will read the template and learn your project
 <summary>Show Questions</summary>
 
 **Q: What happens if I forget to type a memory flag manually?**
-<br>The AI will still write code normally, but it won't update its internal progress tracking logs. If your chat session expires or resets, the AI won't know where you left off. Just type the correct flag (`-context`, `-error`, etc.) on your next prompt to sync it up.
+<br>The AI still writes code normally, and the automatic 2-step checkpoint keeps `project_memory.md` §§1–5 and `behavior.md` current. Other logs (`error_memory.md`, `codebase.md`, reviews, security, tests) only update when you type their flags. If your session resets, type `-setup` or the matching flag on your next prompt to sync them.
 
-**Q: Why can't the AI just update the memory files on its own every time?**
-<br>Because reading and rewriting the whole memory layout on every single message uses a massive amount of tokens, which costs you more money. It also slows down the AI and makes it prone to messing up active code instructions when it gets confused during bug fixes.
+**Q: Why doesn't the AI update every memory file on every message?**
+<br>Full memory updates scan the repo and rewrite many logs, which burns tokens, costs more money, and can confuse active bug fixes. UVE limits automatic writes to the lightweight 2-step checkpoint of `project_memory.md` §§1–5 and `behavior.md`; deeper syncs stay manual via flags.
 
 **Q: Will the AI create extra folders or clutter my project?**
-<br>No. A strict rule stops the AI from creating any new folders inside the template directory. It is only allowed to read and edit the existing memory files within the designated `memory/` folder.
+<br>No. A strict rule stops the AI from creating any new folders or files inside the template directory. It only updates pre-defined files, including the existing memory files and `behavior.md`.
 
 **Q: I am starting a completely new chat session. What do I type first?**
-<br>Type `-setup`. This tells the AI to read the local memory logs immediately so it gets the exact context of your project without you having to re-explain everything.
+<br>Type `-setup`. It runs `-init` → `-context` → `-codebase`: initializes `workspace.json` if needed, refreshes `project_memory.md` §§1–5 and `behavior.md` from current context, and updates `codebase.md` — without touching error logs or other memory files.
 
 **Q: I use OpenRouter free models and the AI keeps forgetting things mid-chat. Is this normal?**
 <br>Yes, free or smaller API models often have smaller context limits or weaker memory retention. If the AI starts acting lost or forgets instructions, just run `-setup` again in a fresh prompt to force-reload its brain with your project context.
 
 **Q: What if I have a huge project plan or database design map? Where should the AI save it?**
-<br>Don't let the AI make random markdown files on your root directory. It is strictly instructed to log all architectural roadmaps, system flows, and complex feature plans inside the template's `memory/implementation_memory.md` using the standardized flow format.
+<br>Don't let the AI make random markdown files on your root directory. Keep full plans in chat; durable architectural decisions and constraints go in `project_memory.md` §2 Important Details.
 
 **Q: Can I mix persona flags with memory flags in the same prompt?**
 <br>Yes! If you want the AI to analyze a bug and update your logs simultaneously, you can type something like `-d here is the error trace, please fix it and run -error`. The AI will adopt the Debugger mindset and update your error memory file at the same time.
@@ -415,13 +419,13 @@ Type `-setup` in your AI Agent. It will read the template and learn your project
 <br>Yes it works even in different platforms as long as you can make the AI agent look or read to this specific folder. It won't have the same automated behavior if your AI agent doesn't have the ability to look for workspace-level rule files.
 
 **Q: What is the difference between `project_memory.md` and the files in the `memory/` folder?**
-<br>`project_memory.md` holds objective, recent git changes (diffs, new files, unpushed commits), completed work, blockers, next move, and relevant files. All specialized logs (errors, security vulnerabilities, code reviews, test strategies, implementation flows, and codebase maps) live in separate files inside the `memory/` folder to keep concerns isolated.
+<br>`project_memory.md` holds objective, important details, completed work, next move, and relevant files (sections 1–5), plus the Last Checkpoint timestamp (§0). The old git-change log and paused-task section were removed in 10.0. All specialized logs (errors, security vulnerabilities, code reviews, test strategies, and codebase maps) live in separate files inside the `memory/` folder to keep concerns isolated.
 
 **Q: How do the Reviewer (`-r`) and Tester (`-t`) personas work with the memory system?**
-<br>When you use `-d`, `-r`, `-t`, or `-s`, the AI scans the repo, writes its findings to the matching memory file first, shows you the list, then stops. It does not fix anything until you approve. `-a` and `-p` never write to memory.
+<br>When you use `-d`, `-r`, `-t`, or `-s`, the AI scans the repo, writes its findings to the matching memory file first, shows you the list, then stops. It does not fix anything until you approve. `-a` and `-p` never write findings or logs to memory; the only writes they allow are automatic 2-step checkpoint updates to `project_memory.md` §§1–5 and `behavior.md`.
 
 **Q: What happens when a memory file has too many entries?**
-<br>When any section passes 10 entries, the oldest are appended to the matching file in `archives/`. The 10 newest stay in the active file. No new files are created. This prevents context bloat while preserving complete history.
+<br>When any section passes 10 entries, the oldest are appended to the matching file in `archives/`. The 10 newest stay in the active file. No new files are created. This prevents context bloat while preserving complete history. `behavior.md` is excluded: its bullets are never auto-deleted and confidence updates happen in place.
 
 **Q: What is the `workspace.json` file for and do I need to configure it?**
 <br>`workspace.json` is the workspace identity marker. On first use, the AI detects it says `"uninitialized"`, prompts you for a project name, and writes the initialized values. After that, it prevents re-initialization conflicts. You don't need to edit it manually — the AI handles it during `-setup`.

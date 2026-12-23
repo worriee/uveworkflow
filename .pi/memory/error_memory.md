@@ -2,15 +2,15 @@
 
 ## 0. Last Checkpoint
 
-- **Last Check**: [Month Day, Year, HH:MM AM/PM PST]
+- **Last Check**: [Time]
 
 ## 1. Active Errors
 
 ### [ERR-001] Short Description
 
-- **Symptom**: _What fails? Error logs, stack traces._
-- **Trigger**: _What command/file/action caused this?_
-- **Root Cause**: _Initial assessment._
+- **Symptom**:
+- **Trigger**:
+- **Root Cause**:
 
 ---
 
@@ -18,17 +18,15 @@
 
 ### [RESOLVED] Short Description (ERR-001)
 
-- **Issue**: _What went wrong_
-- **Resolution**: _How it was fixed_
-- **Prevention**: _Rule to avoid regression_
+- **Issue**:
+- **Resolution**:
+- **Prevention**:
 
 ---
 
 ## 3. Debug Rules
 
-- Lookback: Cross-reference this file before fixing. Check for similar past failures.
-- Document: Log new errors in Section 1 before writing fixes.
-- Transition: On fix → update status, document solution, move to Section 2.
+- Check past failures first;new errors->Section 1 before fix;fixed->Section 2.
 
 ---
 

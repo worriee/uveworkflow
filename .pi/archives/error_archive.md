@@ -1,13 +1,13 @@
 # Error Archive
 
 - **Source**: `error_memory.md`
-- **Last Archived**: `Not yet performed`
+- **Last Archived**: `Never`
 - **Total**: 0
 
 ---
 
 ## Archived Entries
 
-_(Empty)_
+_None_
 
 <!-- c: worrie -->

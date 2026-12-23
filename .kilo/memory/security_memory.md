@@ -2,7 +2,7 @@
 
 ## 0. Last Checkpoint
 
-- **Last Sync**: [Month Day, Year, HH:MM AM/PM PST]
+- **Last Sync**: [Time]
 
 ## 1. Active Vulnerabilities
 
@@ -10,30 +10,30 @@
 
 - **Rating**: [0-10]
 - **Severity**: CRITICAL | HIGH | MEDIUM | LOW
-- **Exploit**: _How attacker extracts value_
-- **Remediation**: _Step-by-step fix_
+- **Exploit**:
+- **Remediation**:
 - **Status**: OPEN | IN_PROGRESS | RESOLVED
-- **Logged**: [Month Day, Year, HH:MM AM/PM PST]
+- **Logged**: [Time]
 
 ---
 
 ## 2. Resolved Vulnerabilities
 
-> On patch → migrate Section 1 to Section 2 SAME using `### [RESOLVED] Desc (SEC-XXX)`. Update score Section 3. Headers immutable. LIFO prepend only.
+> On patch->Section 2 SAME via ### [RESOLVED] Desc (SEC-XXX);update score Section 3;headers immutable;LIFO prepend.
 
 ### [RESOLVED] Short Description (SEC-XXX)
 
-- **Issue**: _What was vulnerable_
-- **Resolution**: _How patched_
-- **Prevention**: _Rule to avoid regression_
+- **Issue**:
+- **Resolution**:
+- **Prevention**:
 
 ---
 
 ## 3. Security Score
 
 - **Score**: [0-10]
-- **Last Assessment**: [Month Day, Year, HH:MM AM/PM PST]
-- **Summary**: _Posture statement_
+- **Last Assessment**: [Time]
+- **Summary**:
 
 ---
 

@@ -2,13 +2,25 @@
 
 ## External Instruction Loading
 
-CRITICAL: The core operational guardrails, boundaries, and memory tracking systems for this workspace are managed inside the rules sub-directory. Always re-read this file whenever you experience token loss, context window loss or any related causes so that you can retain the state of the project immediately. The environment is configured to read instructions from the following tracking layers:
+CRITICAL: Core guardrails, boundaries, memory tracking in `.claude/rules/`. Read:
 
 - Core Rules & Boundaries: `.claude/rules/instructions.md`
 
+## Step Counter & Checkpoints
+- Visible reply ends own last line `step: N`;start 1/session,+1/reply;tools/subagents excluded
+- Every 2 steps (2,4,6…): pre-read PM §§1–5+BH;update PM only on change;write/update BH;never touch Last Checkpoint (§0)
+- Plan-mode write block: skip;tag next reply `(pending)` e.g. `step: 4 (pending)`;refresh/clear first writable reply
+- `(learned)` if BH written/updated that reply, e.g. `step: 2 (learned)`;both->`step: N (pending, learned)`;never PM-only
+
+## Behavior Learning (behavior.md)
+- Beside PM (rules dir);layout: title/subtitle/sample HTML comment/bullets only;newest top (LIFO);never edit/delete title/subtitle/sample comment;read session start+every 2-step pass;apply learned preferences/patterns/slang/wording
+- Bullet: - <observed behavior/pattern/slang/wording>. Confidence: N%
+- Every 2 steps: always write/update from user evidence;check existing bullets first;same idea->update matching bullet in place;else add new bullet;never duplicate
+- Confidence: new 50%;explicit user 80–90%;repeated +10 (cap 100);contradiction −20 (floor 0);never auto-delete bullets/log secrets/credentials;update only 2-step passes+-context
+
 ## Skill Execution Modes
 
-The specialized operational personas are modularly isolated as native Agent Skills inside the skills folder. The system dynamically discovers and lazy-loads these skills on-demand when matching your single-letter command flags or direct task intents:
+Skills in `.claude/skills/`, lazy-loaded by -flags/direct intents:
 
 - **Orchestrator Mode (`-o`)**: `.claude/skills/orchestrator/SKILL.md`
 - **Planner Mode (`-p`)**: `.claude/skills/planner/SKILL.md`
@@ -21,9 +33,9 @@ The specialized operational personas are modularly isolated as native Agent Skil
 
 ## Memory File Locations
 
-All persistent state tracking is centralized in two locations:
+State:
 
-- **Configuration Rules**: `.claude/rules/` — Core behavioral constraints and task tracker
-- **Specialized Memory Logs**: `.claude/memory/` — Error logs, codebase maps, implementation plans, security analysis, code reviews, and test strategies
+- **Configuration Rules**: `.claude/rules/` — constraints, task tracker, learned behavior (`behavior.md`)
+- **Specialized Memory Logs**: `.claude/memory/` — errors, maps, plans, security, reviews, tests
 
 <!-- c: worrie -->
