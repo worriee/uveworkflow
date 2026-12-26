@@ -5,13 +5,17 @@ set -euo pipefail
 
 REPO="https://github.com/worriee/uveworkflow.git"
 TMP=""
+MERGE_TMP=""
 
 say() { printf '%s\n' "$*"; }
 die() { printf 'Error: %s\n' "$*" >&2; exit 1; }
 
 command -v git >/dev/null 2>&1 || die "git not found. Install it from https://git-scm.com/downloads"
 
-cleanup() { if [ -n "$TMP" ]; then rm -rf "$TMP"; fi; }
+cleanup() {
+  if [ -n "$TMP" ]; then rm -rf "$TMP"; fi
+  if [ -n "$MERGE_TMP" ]; then rm -f "$MERGE_TMP"; fi
+}
 trap cleanup EXIT
 
 # UVE_SRC=/path/to/clone skips the clone. Useful for testing a local checkout.
@@ -70,7 +74,16 @@ dest="$(cd "$dest" && pwd)" || die "cannot open: $dest"
 roots="$(root_files "$TPL")"
 conflicts=""
 for f in $roots; do
-  if [ -e "$dest/$f" ]; then conflicts="$conflicts $f"; fi
+  if [ -e "$dest/$f" ] || [ -L "$dest/$f" ]; then
+    case "$f" in
+      AGENTS.md|CLAUDE.md)
+        if [ ! -f "$dest/$f" ]; then conflicts="$conflicts $f"; fi
+        ;;
+      *)
+        conflicts="$conflicts $f"
+        ;;
+    esac
+  fi
 done
 [ -z "$conflicts" ] || die "already present at project root:$conflicts. Move or remove them first."
 
@@ -81,9 +94,30 @@ cp -R "$SRC/$TPL/." "$dest/$TPL/"
 
 if [ -n "$roots" ]; then
   for f in $roots; do
-    if [ -f "$dest/$TPL/$f" ]; then
-      mv "$dest/$TPL/$f" "$dest/$f"
+    tpl_file="$dest/$TPL/$f"
+    [ -f "$tpl_file" ] || continue
+    target="$dest/$f"
+    if [ ! -e "$target" ] && [ ! -L "$target" ]; then
+      mv "$tpl_file" "$target"
       say "  moved $TPL/$f -> $f"
+    elif ! LC_ALL=C grep -q '[^[:space:]]' "$target"; then
+      mv -f "$tpl_file" "$target"
+      say "  replaced empty $f with $TPL/$f"
+    elif cmp -s "$target" "$tpl_file"; then
+      rm -f "$tpl_file"
+      say "  kept $f (identical to $TPL/$f)"
+    else
+      MERGE_TMP="$(mktemp "$dest/.uve-merge.XXXXXX")"
+      cp -p "$target" "$MERGE_TMP"
+      if [ "$(tail -c 1 "$target" | wc -l)" -eq 0 ]; then
+        printf '\n' >> "$MERGE_TMP"
+      fi
+      printf '\n---\n\n' >> "$MERGE_TMP"
+      cat "$tpl_file" >> "$MERGE_TMP"
+      mv "$MERGE_TMP" "$target"
+      MERGE_TMP=""
+      rm -f "$tpl_file"
+      say "  merged $f (existing content kept above ---; $TPL/$f appended below)"
     fi
   done
 fi

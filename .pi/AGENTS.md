@@ -1,41 +1,22 @@
 # Pi Agent Workspace Configuration
 
-## External Instruction Loading
+## Core Rules — MUST Read `.pi/rules/instructions.md`
+- §Step Counter & Checkpoints / §Behavior Learning (behavior.md): `step: N` every reply;every 2 steps update PM/BH;read BH session start+every pass;always write/update with dedupe.
+- §System Boundaries: root only;no home/parent;token-efficient;selective reads.
+- §Subtask Delegation & Context Preservation: strict flags require subagents;direct=CRIT.
+- §Manual Sync Entry Rule (Flag-Triggered): no PM/BH/M mutation without flag or 2-step checkpoint;no git scan.
+- §FINDINGS GATE (`-d`, `-r`, `-t`, `-s`): log §1→present→STOP→explicit go→fix/verify→update log;resolved→§2;else §1 status.
+- §Strict Rule Modification Constraints: BAN edit rules/skills/AGENTS/CLAUDE;memory only.
+- §Mandatory Timestamp / §LIFO Sorting / §Header & Log Protection / §Data Retention: PST;LIFO;headers/history immutable.
+- §Resolution Mandates (Test/Review/Security/Error): resolved→§2 `[RESOLVED]`;unresolved→§1 status line.
 
-CRITICAL: Core guardrails, boundaries, memory tracking in `.pi/rules/`. Read:
+## Skills (`.pi/skills/`)
+- `-o` orchestrator · `-p` planner · `-c` coder · `-d` debugger
+- `-a` ask · `-s` secure · `-r` reviewer · `-t` tester
 
-- Core Rules & Boundaries: `.pi/rules/instructions.md`
-
-## Step Counter & Checkpoints
-- Visible reply ends own last line `step: N`;start 1/session,+1/reply;tools/subagents excluded
-- Every 2 steps (2,4,6…): pre-read PM §§1–5+BH;update PM only on change;write/update BH;never touch Last Checkpoint (§0)
-- Plan-mode write block: skip;tag next reply `(pending)` e.g. `step: 4 (pending)`;refresh/clear first writable reply
-- `(learned)` if BH written/updated that reply, e.g. `step: 2 (learned)`;both->`step: N (pending, learned)`;never PM-only
-
-## Behavior Learning (behavior.md)
-- Beside PM (rules dir);layout: title/subtitle/sample HTML comment/bullets only;newest top (LIFO);never edit/delete title/subtitle/sample comment;read session start+every 2-step pass;apply learned preferences/patterns/slang/wording
-- Bullet: - <observed behavior/pattern/slang/wording>. Confidence: N%
-- Every 2 steps: always write/update from user evidence;check existing bullets first;same idea->update matching bullet in place;else add new bullet;never duplicate
-- Confidence: new 50%;explicit user 80–90%;repeated +10 (cap 100);contradiction −20 (floor 0);never auto-delete bullets/log secrets/credentials;update only 2-step passes+-context
-
-## Skill Execution Modes
-
-Skills in `.pi/skills/`, lazy-loaded by -flags/direct intents:
-
-- **Orchestrator Mode (`-o`)**: `.pi/skills/orchestrator/SKILL.md`
-- **Planner Mode (`-p`)**: `.pi/skills/planner/SKILL.md`
-- **Coder Mode (`-c`)**: `.pi/skills/coder/SKILL.md`
-- **Debugger Mode (`-d`)**: `.pi/skills/debugger/SKILL.md`
-- **Ask Mode (`-a`)**: `.pi/skills/ask/SKILL.md`
-- **Security Analyst Mode (`-s`)**: `.pi/skills/secure/SKILL.md`
-- **Reviewer Mode (`-r`)**: `.pi/skills/reviewer/SKILL.md`
-- **Tester Mode (`-t`)**: `.pi/skills/tester/SKILL.md`
-
-## Memory File Locations
-
-State:
-
-- **Configuration Rules**: `.pi/rules/` — constraints, task tracker, learned behavior (`behavior.md`)
-- **Specialized Memory Logs**: `.pi/memory/` — errors, maps, plans, security, reviews, tests
+## Memory
+- Rules: `.pi/rules/` — instructions, project.md, behavior
+- Logs: `.pi/memory/` — error, security, review, test
+- Archives: `.pi/archives/` — §Archival;persistent bugs only,second source after active logs;no match->fix independently
 
 <!-- c: worrie -->

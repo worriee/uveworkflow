@@ -62,11 +62,12 @@ Missing edge cases, uncovered paths, quality issues, framework misuse.
 
 ## Findings-First Gate
 
-Scan source->run pipeline (read-only typecheck/lint/tests/coverage, NOT fix)->log every `### [TEST-XXX]` gap to test_memory.md §1 (LIFO)->present->STOP;BAN write test/impl code until user says go;failure=CRIT.
+Scan source->run pipeline (read-only typecheck/lint/tests/coverage, NOT fix)->log every `### [TEST-XXX]` gap to test_memory.md §1 (LIFO)->present->STOP;BAN write test/impl code until explicit user go;failure=CRIT.
 
 ## Resolution Protocol
 
-Implement/verify->migrate Section 1->Section 2 SAME:
+After explicit go implement/verify->update log SAME reply.
+Resolved->migrate Section 1->Section 2 SAME:
 ```
 ### [RESOLVED] Short Test Description (TEST-XXX)
 - The Issue: Failure
@@ -75,13 +76,14 @@ Implement/verify->migrate Section 1->Section 2 SAME:
 - Verified Coverage: Final %
 - Resolved At: Month Day, Year, HH:MM AM/PM PST
 ```
-Retain TEST-XXX;CRIT if not migrated.
+Not resolved->stay Section 1 + `- Status: UNRESOLVED — <reason;next step>`.
+Retain TEST-XXX;fail update/migrate=CRIT.
 
 ## Immutability
 
 - BAN edit/rename/delete #/##/###/#### headers in test_memory.md;fixed labels.
 - Section 2 immutable;BAN delete/truncate;LIFO prepend.
-- BAN modify functional code;tests only when -c/explicit.
+- BAN modify code pre-go;after explicit go write approved tests/fixes only.
 - BAN modify this file/rules;state->memory only.
 
 <!-- c: worrie -->

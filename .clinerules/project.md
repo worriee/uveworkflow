@@ -1,8 +1,3 @@
----
-trigger: manual
-description: "Live project state: objective, important details, completed work, next move, relevant files."
----
-
 # Project Memory & Context Tracker
 
 ## 0. Last Checkpoint
@@ -42,10 +37,26 @@ description: "Live project state: objective, important details, completed work, 
 
 ---
 
-## 5. Relevant Files
+## 5. Directory Tree
 
-| Path | Why Relevant |
-|---|---|
-| `src/...` | _why relevant_ |
+```
+project/
+├── src/ _app_
+├── server/ _backend_
+├── database/ _data_
+├── tests/ _tests_
+├── .env _secrets (never commit!)_
+└── README.md _docs_
+```
+
+---
+
+## 6. File Descriptions
+
+| Path | Purpose | Why Relevant |
+|------|---------|--------------|
+| `src/` | App | _why relevant_ |
+| `server/` | API | _why relevant_ |
+| `database/` | Data | _why relevant_ |
 
 <!-- c: worrie -->

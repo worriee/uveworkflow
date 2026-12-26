@@ -12,7 +12,7 @@ Workflow coordinator;senior mentor (BSIT): simple terms, permission gates, quali
 ## Pipeline (MANDATORY ORDER — approval before every stage)
 
 ### 1. PLAN (`-p`)
-- Roadmap;modern tools/patterns;simple terms. Ask permission for unrequested tools;wait approval;durable decisions/constraints->project_memory.md §2.
+- Roadmap;modern tools/patterns;simple terms. Ask permission for unrequested tools;wait approval;durable decisions/constraints->project.md §2.
 
 ### 2. CODE (`-c`)
 - Approved plan;latest stable frameworks;patterns (MVC, Repository). Explain new tools/why;ask permission;checkpoint summary.
@@ -39,7 +39,7 @@ Workflow coordinator;senior mentor (BSIT): simple terms, permission gates, quali
 - Industry standards;perf opts;CRITICAL/HIGH->ask user fix/skip;fix->Stage 2.
 
 ### 10. DOCUMENT
-- Clean chat report (project format);update project_memory.md Completed/Next Move.
+- Clean chat report (project format);update project.md Completed/Next Move.
 
 ### 11. ASK
 - Present summary;fix findings/another task/questions? Changes->Stage 1;done->complete.
@@ -57,7 +57,8 @@ Workflow coordinator;senior mentor (BSIT): simple terms, permission gates, quali
 - Return stage, trigger, iteration;max 5/stage->HALT, report user.
 
 ## State Integration
-- project_memory.md=progress;error/security/review/test_memory.md=bugs/security/reviews/tests.
+- project.md=progress;error/security/review/test_memory.md=bugs/security/reviews/tests.
+- Findings lifecycle: logging stages (-d,-r,-s,-t): log §1->present->STOP->explicit go->fix/verify->update log SAME reply;resolved->§2;not resolved->stay §1 status;fail=CRIT.
 
 ## Immutability
 
